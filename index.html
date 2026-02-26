@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Football Tracker</title>
+
+<style>
+body {
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0b0b0f;
+  color: gold;
+}
+header {
+  padding:20px;
+  font-size:24px;
+  font-weight:bold;
+  text-align:center;
+  border-bottom:1px solid gold;
+}
+.container {
+  padding:20px;
+}
+.card {
+  background:#111;
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:14px;
+  border:1px solid rgba(255,215,0,0.3);
+}
+input, button {
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border-radius:10px;
+  border:none;
+  font-size:16px;
+}
+button {
+  background:gold;
+  color:black;
+  font-weight:bold;
+}
+.value {
+  font-size:22px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🏈 My Football Tracker</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Add Card</h3>
+<input id="player" placeholder="Player / Card name">
+<input id="price" placeholder="Purchase price $" type="number">
+<button onclick="addCard()">Add to Collection</button>
+</div>
+
+<div class="card">
+<h3>Collection Value</h3>
+<div class="value" id="total">$0</div>
+</div>
+
+<div class="card">
+<h3>Your Cards</h3>
+<div id="list"></div>
+</div>
+
+</div>
+
+<script>
+let cards = JSON.parse(localStorage.getItem("cards")||"[]");
+
+function save(){
+ localStorage.setItem("cards",JSON.stringify(cards));
+ render();
+}
+
+function addCard(){
+ let name=document.getElementById("player").value;
+ let price=parseFloat(document.getElementById("price").value||0);
+ if(!name) return;
+ cards.push({name,price});
+ save();
+ document.getElementById("player").value="";
+ document.getElementById("price").value="";
+}
+
+function render(){
+ let total=0;
+ let list=document.getElementById("list");
+ list.innerHTML="";
+ cards.forEach(c=>{
+  total+=c.price;
+  list.innerHTML+=`<div>${c.name} — $${c.price}</div>`;
+ });
+ document.getElementById("total").innerText="$"+total.toFixed(2);
+}
+render();
+</script>
+
+</body>
+</html>
